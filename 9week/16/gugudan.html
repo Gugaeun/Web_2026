@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>구구단</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+ 
+        .dialog {
+            background: #fff;
+            border: 2px solid #aaa;
+            border-radius: 8px;
+            padding: 24px 28px;
+            width: 320px;
+            margin-bottom: 40px;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.15);
+        }
+ 
+        .dialog p {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+ 
+        .dialog input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #6a9bd8;
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+ 
+        .dialog input:focus {
+            border-color: #3a7bd5;
+        }
+ 
+        .dialog-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+ 
+        .btn {
+            padding: 7px 22px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: 'Noto Sans KR', sans-serif;
+            transition: filter 0.15s;
+        }
+ 
+        .btn:hover { filter: brightness(0.93); }
+ 
+        .btn-confirm {
+            background: #4a90d9;
+            color: #fff;
+        }
+ 
+        .btn-cancel {
+            background: #d0d0d0;
+            color: #333;
+        }
+ 
+        /* 구구단 표 */
+        #result {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 16px;
+            justify-content: flex-start;
+            overflow-x: auto;
+            max-width: 95vw;
+            padding-bottom: 12px;
+        }
+ 
+        .times {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px 20px;
+            min-width: 110px;
+            flex-shrink: 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            animation: fadeIn 0.3s ease;
+        }
+ 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+ 
+        .times h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #3a7bd5;
+            border-bottom: 1px solid #e8e8e8;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+ 
+        .times p {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.9;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+ 
+    <div class="dialog">
+        <p>몇 단까지 출력할까요?</p>
+        <input type="number" id="input" value="5" min="2" max="9" />
+        <div class="dialog-buttons">
+            <button class="btn btn-confirm" onclick="showTables()">확인</button>
+            <button class="btn btn-cancel" onclick="reset()">취소</button>
+        </div>
+    </div>
+ 
+    <div id="result"></div>
+ 
+    <script>
+        function showTables() {
+            const val = parseInt(document.getElementById('input').value);
+            const result = document.getElementById('result');
+            result.innerHTML = '';
+ 
+            if (isNaN(val) || val < 2 || val > 9) {
+                alert('2단부터 9단까지 입력 가능합니다.');
+                return;
+            }
+ 
+            for (let i = 2; i <= val; i++) {
+                const div = document.createElement('div');
+                div.className = 'times';
+ 
+                let html = `<h3>${i}단</h3>`;
+                for (let j = 1; j <= 9; j++) {
+                    html += `<p>${i} X ${j} = ${i * j}</p>`;
+                }
+                div.innerHTML = html;
+                result.appendChild(div);
+            }
+        }
+ 
+        function reset() {
+            document.getElementById('input').value = '';
+            document.getElementById('result').innerHTML = '';
+        }
+ 
+        // 초기 실행
+        showTables();
+    </script>
+</body>
+</html>
