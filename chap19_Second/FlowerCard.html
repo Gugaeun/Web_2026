@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>꽃 카드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #faf7f4;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #2c2420;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    /* 입력창 영역 */
+    .input-box {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .input-box select {
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: 'Noto Sans KR', sans-serif;
+      border: 1px solid #ede8e3;
+      border-radius: 8px;
+      background: #fff;
+      width: 260px;
+      outline: none;
+      color: #2c2420;
+      cursor: pointer;
+    }
+
+    .input-box select:focus {
+      border-color: #c9a99a;
+    }
+
+    .input-box button {
+      padding: 10px 18px;
+      font-size: 14px;
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #2c2420;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .input-box button:hover {
+      background: #4a3c38;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #ede8e3;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #f0ebe5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+    }
+
+    .card-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #2c2420;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #8a7e78;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* 삭제 버튼 */
+    .btn-delete {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .btn-delete:hover {
+      background: rgba(200,50,50,0.8);
+    }
+
+    /* 라이트박스 */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox-img {
+      max-width: 80%;
+      max-height: 80vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    #lightbox-name {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌸 내가 좋아하는 꽃</h1>
+
+  <!-- 드롭다운 선택 + 카드 추가 버튼 -->
+  <div class="input-box">
+    <select id="flowerSelect">
+      <option value="">꽃을 선택하세요</option>
+      <option value="Tulip|튤립|봄의 상징, 선명한 색감과 단아한 형태가 매력적인 꽃|🌷">🌷 튤립</option>
+      <option value="HydrangeaBlossom|수국|풍성하게 모여 피는 꽃송이가 청량감을 주는 여름 꽃|💙">💙 수국</option>
+    </select>
+    <button id="addBtn">카드 추가</button>
+  </div>
+
+  <div class="card-grid" id="container">
+
+    <div class="card">
+      <button class="btn-delete">✕</button>
+      <img src="images/WhiteBreath.jpg" alt="안개꽃"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="card-img-placeholder" style="display:none;">🌫️</div>
+      <div class="card-body">
+        <p class="card-name">안개꽃</p>
+        <p class="card-desc">작고 하얀 꽃이 안개처럼 피어나는 꽃다발의 주인공</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="btn-delete">✕</button>
+      <img src="images/LavenderFlowersField.jpg" alt="라벤더"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="card-img-placeholder" style="display:none;">💜</div>
+      <div class="card-body">
+        <p class="card-name">라벤더</p>
+        <p class="card-desc">은은한 보랏빛과 향기로 마음을 안정시켜 주는 허브 꽃</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="btn-delete">✕</button>
+      <img src="images/PinkSakura.jpg" alt="벚꽃"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="card-img-placeholder" style="display:none;">🌸</div>
+      <div class="card-body">
+        <p class="card-name">벚꽃</p>
+        <p class="card-desc">봄바람에 흩날리는 연분홍 꽃잎이 설레임을 주는 봄꽃</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 라이트박스 -->
+  <div id="lightbox">
+    <img src="" alt="" id="lightbox-img">
+    <p id="lightbox-name"></p>
+  </div>
+
+  <script>
+    // ─── 요소 가져오기 ───────────────────────────────
+    const container    = document.querySelector('#container');
+    const flowerSelect = document.querySelector('#flowerSelect');
+    const addBtn       = document.querySelector('#addBtn');
+    const lightbox     = document.querySelector('#lightbox');
+    const lightboxImg  = document.querySelector('#lightbox-img');
+    const lightboxName = document.querySelector('#lightbox-name');
+
+    // ─── 꽃 전체 정보 목록 ──────────────────────────
+    // 카드를 삭제했을 때 드롭다운에 다시 추가하기 위해 사용
+    const flowerData = {
+      '안개꽃': 'WhiteBreath|안개꽃|작고 하얀 꽃이 안개처럼 피어나는 꽃다발의 주인공|🌫️',
+      '라벤더': 'LavenderFlowersField|라벤더|은은한 보랏빛과 향기로 마음을 안정시켜 주는 허브 꽃|💜',
+      '벚꽃':   'PinkSakura|벚꽃|봄바람에 흩날리는 연분홍 꽃잎이 설레임을 주는 봄꽃|🌸',
+      '튤립':   'Tulip|튤립|봄의 상징, 선명한 색감과 단아한 형태가 매력적인 꽃|🌷',
+      '수국':   'HydrangeaBlossom|수국|풍성하게 모여 피는 꽃송이가 청량감을 주는 여름 꽃|💙',
+    };
+
+
+    // ─── 카드 추가 기능 ──────────────────────────────
+    addBtn.addEventListener('click', function() {
+      // 선택된 값 읽기 (빈 값이면 아무것도 안 함)
+      if (!flowerSelect.value) return;
+
+      // value를 | 로 구분해서 파일명, 꽃 이름, 설명, 이모지 분리
+      const parts      = flowerSelect.value.split('|');
+      const fileName   = parts[0];
+      const flowerName = parts[1];
+      const desc       = parts[2];
+      const emoji      = parts[3];
+
+      // 새 카드 요소 만들기
+      const card = document.createElement('div');
+      card.classList.add('card');
+
+      // 카드 내부 HTML 구성
+      card.innerHTML = `
+        <button class="btn-delete">✕</button>
+        <img src="images/${fileName}.jpg" alt="${flowerName}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="card-img-placeholder" style="display:none;">${emoji}</div>
+        <div class="card-body">
+          <p class="card-name">${flowerName}</p>
+          <p class="card-desc">${desc}</p>
+        </div>
+      `;
+
+      // container에 카드 추가
+      container.appendChild(card);
+
+      // 추가된 선택지는 드롭다운에서 제거 (중복 추가 방지)
+      flowerSelect.remove(flowerSelect.selectedIndex);
+
+      // 선택 초기화
+      flowerSelect.value = '';
+
+      // 새로 추가된 카드에도 이벤트 등록
+      bindCardEvents(card);
+    });
+
+
+    // ─── 카드 이벤트 등록 함수 ───────────────────────
+    function bindCardEvents(card) {
+
+      // 카드 클릭 → 라이트박스 열기
+      card.addEventListener('click', function(e) {
+        // 삭제 버튼 클릭 시 라이트박스 열리지 않도록 막기
+        if (e.target.classList.contains('btn-delete')) return;
+
+        const img  = card.querySelector('img');
+        const name = card.querySelector('.card-name').textContent;
+
+        lightboxImg.src = img.src;
+        lightboxName.textContent = name;
+        lightbox.classList.add('active');
+      });
+
+      // 삭제 버튼 클릭 → 카드 제거 + 드롭다운에 선택지 다시 추가
+      const deleteBtn = card.querySelector('.btn-delete');
+      deleteBtn.addEventListener('click', function() {
+        // 카드에서 꽃 이름 읽기
+        const name = card.querySelector('.card-name').textContent;
+
+        // flowerData에 해당 꽃 정보가 있으면 드롭다운에 option 다시 추가
+        if (flowerData[name]) {
+          const option = document.createElement('option');
+          option.value = flowerData[name];
+          option.textContent = name;
+          flowerSelect.appendChild(option);
+        }
+
+        // 카드 제거
+        card.remove();
+      });
+    }
+
+
+    // ─── 기존 카드에 이벤트 등록 ────────────────────
+    // 처음부터 있는 카드들에도 bindCardEvents 적용
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(function(card) {
+      bindCardEvents(card);
+    });
+
+
+    // ─── 라이트박스 클릭 시 닫기 ────────────────────
+    lightbox.addEventListener('click', function() {
+      lightbox.classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
