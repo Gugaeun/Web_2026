@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>자바스크립트 이벤트</title>
+	<link rel="stylesheet" href="css/function.css">
+</head>
+<body>
+	<!-- Do it! <a> 요소 클릭(onclick)하면 alert('클릭했습니다.') 띄우기 -->
+	<ul>
+		<li><a href="#">Green</a></li>
+		<li><a href="#" onclick="msg()">Orange</a></li>
+		<li><a href="#" onclick="bgchange('purple')">Purple</a></li>
+		<li id = "red"><a href="#">Red</a></li>
+	</ul>		
+	<div id="result"></div>
+
+	<script>
+		const liEl = document.querySelector('li')
+		// 첫번째 li 요소 클릭했을 대 이벤트 핸들러 정의
+		liEl.onclick = function() {
+			alert('클릭했습니다.')
+		};
+		function msg() {
+			alert('Orange 클릭했습니다.')
+		};
+		//id가 result인 요소의 배경색을 color로 바꾸는 함수
+		const result = document.querySelector('#result');
+		console.log(result);
+
+		function bgchange(color) {
+			result.style.backgroundColor = color;
+		}
+		const redLi = document.querySelector('#red');
+		redLi.onclick = redbg;
+		function redbg() {
+			result.style.backgroundColor = 'red';
+		}
+
+	</script>
+</body>
+</html>  
